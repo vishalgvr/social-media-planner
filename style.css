@@ -229,6 +229,21 @@ textarea {
   flex-shrink: 0;
 }
 
+.summary-dot.is-local {
+  background-color: #d97706;
+}
+
+.sidebar-sync-btn {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+}
+
+.sidebar-sync-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
 .sidebar-mobile-close,
 .mobile-menu-btn,
 .sidebar-backdrop {

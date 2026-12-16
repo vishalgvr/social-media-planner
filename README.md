@@ -15,15 +15,20 @@ A clean, responsive social media content planning and monthly task organizer bui
 ├── index.html
 ├── style.css
 ├── script.js
+├── server.js          # Zero-dependency Node.js backend & static server
+├── data/
+│   └── planner-db.json # Auto-created persistent JSON database
 ├── assets/
 │   └── logo.png
 └── README.md
 ```
 
-## Running Locally
+## Running Locally with Backend Persistence
 
-Open `index.html` directly in your browser or serve the root folder with any static HTTP server:
+Start the built-in Node.js backend (uses only Node's standard library, no `npm install` needed):
 
 ```bash
-python -m http.server 4180
+node server.js
 ```
+
+Then open `http://127.0.0.1:4180/` (or your LAN IP `http://<your-ip>:4180/` for colleagues on the same network). All edits, tasks, channels, and settings are saved automatically to `data/planner-db.json` via `/api/*` endpoints, with `localStorage` fallback when opened statically.

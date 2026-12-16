@@ -422,6 +422,8 @@
     draggedPostId: null,
     previewMode: false,
     previewPosts: null,
+    backendConnected: false,
+    backendSyncTimer: null,
     modalChannelSelection: [],
     confirmCallback: null,
   };
@@ -516,18 +518,89 @@
     saveDatabase();
   }
 
+  function updateBackendStatusIndicator() {
+    const hint = document.getElementById('sidebarStatsHint');
+    const dot = document.getElementById('backendStatusDot');
+    if (hint) {
+      hint.textContent = state.backendConnected
+        ? `Backend live · ${state.db.posts.length} posts`
+        : `Local mode · ${state.db.posts.length} posts`;
+    }
+    if (dot) {
+      dot.classList.toggle('is-local', !state.backendConnected);
+    }
+  }
+
   function saveDatabase() {
     state.db.updatedAt = new Date().toISOString();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.db));
-      const hint = document.getElementById('sidebarStatsHint');
-      if (hint) {
-        hint.textContent = `${state.db.posts.length} posts saved`;
-      }
+      updateBackendStatusIndicator();
     } catch (err) {
       showToast('Unable to save to localStorage.', true);
       console.error(err);
     }
+  }
+
+  async function apiRequest(url, options = {}) {
+    if (typeof fetch !== 'function') return null;
+    if (window.location && window.location.protocol === 'file:') return null;
+    const response = await fetch(url, {
+      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+      ...options,
+    });
+    if (!response.ok) {
+      const errBody = await response.json().catch(() => ({}));
+      throw new Error(errBody.error || `Backend error (${response.status})`);
+    }
+    return response.json();
+  }
+
+  async function syncFromBackend({ showFeedback = false } = {}) {
+    try {
+      const remote = await apiRequest('/api/db', { method: 'GET' });
+      if (!remote || !Array.isArray(remote.posts)) return false;
+
+      state.backendConnected = true;
+      state.db = {
+        schemaVersion: remote.schemaVersion || 2,
+        updatedAt: remote.updatedAt || new Date().toISOString(),
+        channels:
+          Array.isArray(remote.channels) && remote.channels.length > 0
+            ? remote.channels
+            : structuredClone(DEFAULT_CHANNELS),
+        settings: {
+          weeklyTargets: {
+            videos: Number(remote.settings?.weeklyTargets?.videos ?? 3),
+            posts: Number(remote.settings?.weeklyTargets?.posts ?? 2),
+            stories: Number(remote.settings?.weeklyTargets?.stories ?? 2),
+          },
+          rowsPerPage: Number(remote.settings?.rowsPerPage ?? 10) || 10,
+        },
+        posts: remote.posts.map(normalizePost),
+      };
+      state.pagination.rowsPerPage = state.db.settings.rowsPerPage;
+      saveDatabase();
+      renderAll();
+      if (showFeedback) showToast('Synced latest updates from backend.');
+      return true;
+    } catch {
+      state.backendConnected = false;
+      updateBackendStatusIndicator();
+      if (showFeedback) showToast('Backend unavailable; using local storage.', true);
+      return false;
+    }
+  }
+
+  function syncFullDbToBackend() {
+    if (!state.backendConnected) return;
+    void apiRequest('/api/db', {
+      method: 'PUT',
+      body: JSON.stringify(state.db),
+    }).catch((err) => {
+      console.error('Backend full sync failed:', err);
+      showToast('Backend sync error — saved locally.', true);
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -616,6 +689,15 @@
     saveDatabase();
     renderAll();
     showToast('Post added successfully.');
+    if (state.backendConnected) {
+      void apiRequest('/api/posts', {
+        method: 'POST',
+        body: JSON.stringify(post),
+      }).catch((err) => {
+        console.error(err);
+        showToast('Saved locally, but backend update failed.', true);
+      });
+    }
     return post;
   }
 
@@ -638,6 +720,15 @@
       renderDashboard();
       renderCalendar();
     }
+    if (state.backendConnected) {
+      void apiRequest(`/api/posts/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify(next),
+      }).catch((err) => {
+        console.error(err);
+        showToast('Saved locally, but backend update failed.', true);
+      });
+    }
     return next;
   }
 
@@ -653,6 +744,14 @@
         saveDatabase();
         renderAll();
         showToast('Post deleted.');
+        if (state.backendConnected) {
+          void apiRequest(`/api/posts/${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+          }).catch((err) => {
+            console.error(err);
+            showToast('Deleted locally, but backend delete failed.', true);
+          });
+        }
       },
     });
   }
@@ -674,6 +773,15 @@
     saveDatabase();
     renderAll();
     showToast('Post duplicated.');
+    if (state.backendConnected) {
+      void apiRequest('/api/posts', {
+        method: 'POST',
+        body: JSON.stringify(copy),
+      }).catch((err) => {
+        console.error(err);
+        showToast('Duplicated locally, but backend update failed.', true);
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1244,6 +1352,7 @@
 
     if (addedCount > 0) {
       saveDatabase();
+      syncFullDbToBackend();
       renderAll();
       showToast(`Added ${addedCount} weekly organizer tasks for ${monthName} ${year}.`);
     } else {
@@ -1727,16 +1836,31 @@
     const { year, month } = state.calendar;
     const { url, count } = buildMonthlyShareUrl(year, month);
     const label = `${MONTHS_LONG[month]} ${year}`;
+    const base =
+      window.location && window.location.href
+        ? window.location.href.split('#')[0]
+        : 'http://127.0.0.1:4180/';
+    const liveUrl = `${base}#calendar/${year}-${pad2(month + 1)}`;
 
     document.getElementById('shareMonthLabel').textContent = `${label} · ${count} task${
       count === 1 ? '' : 's'
     }`;
     document.getElementById('shareTaskCount').textContent =
       count === 0
-        ? `No tasks are scheduled in ${label} yet. Sharing this link shows an empty ${label} calendar.`
-        : `Colleagues opening this link will see a read-only preview of all ${count} tasks for ${label}.`;
+        ? `No tasks are scheduled in ${label} yet.`
+        : `Share either the live backend calendar link or a read-only snapshot of all ${count} tasks for ${label}.`;
+
+    const liveGroup = document.getElementById('shareLiveLinkGroup');
+    if (liveGroup) {
+      liveGroup.hidden = !state.backendConnected;
+    }
+    const liveInput = document.getElementById('shareLiveLinkInput');
+    if (liveInput) {
+      liveInput.value = liveUrl;
+    }
+
     document.getElementById('shareLinkInput').value = url;
-    document.getElementById('openSharePreviewLink').href = url;
+    document.getElementById('openSharePreviewLink').href = state.backendConnected ? liveUrl : url;
     document.getElementById('shareModalOverlay').hidden = false;
     refreshIcons();
     document.getElementById('shareLinkInput').select();
@@ -1890,6 +2014,7 @@
             state.pagination.rowsPerPage = state.db.settings.rowsPerPage;
             state.pagination.page = 1;
             saveDatabase();
+            syncFullDbToBackend();
             renderAll();
             showToast('JSON backup imported successfully.');
           },
@@ -1915,10 +2040,7 @@
     renderPlannerTable();
     renderCalendar();
     renderSettings();
-    const hint = document.getElementById('sidebarStatsHint');
-    if (hint) {
-      hint.textContent = `${state.db.posts.length} posts saved`;
-    }
+    updateBackendStatusIndicator();
     refreshIcons();
   }
 
@@ -2335,6 +2457,27 @@
       if (e.target.id === 'shareModalOverlay') closeShareModal();
     });
 
+    document.getElementById('syncBackendBtn').addEventListener('click', () => {
+      void syncFromBackend({ showFeedback: true });
+    });
+
+    document.getElementById('copyShareLiveLinkBtn').addEventListener('click', async () => {
+      const input = document.getElementById('shareLiveLinkInput');
+      const val = input.value;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(val);
+        } else {
+          input.select();
+          document.execCommand('copy');
+        }
+        showToast('Live team calendar link copied.');
+      } catch {
+        input.select();
+        showToast('Press Ctrl+C to copy the link.');
+      }
+    });
+
     document.getElementById('copyShareLinkBtn').addEventListener('click', async () => {
       const input = document.getElementById('shareLinkInput');
       const val = input.value;
@@ -2493,6 +2636,12 @@
       if (e.target.dataset.channelField === 'color') {
         channelObj.color = e.target.value;
         saveDatabase();
+        if (state.backendConnected) {
+          void apiRequest('/api/channels', {
+            method: 'PUT',
+            body: JSON.stringify({ channels: state.db.channels }),
+          }).catch(() => {});
+        }
         renderAll();
       } else if (e.target.dataset.channelField === 'name') {
         const oldName = channelObj.name;
@@ -2518,6 +2667,12 @@
           }
         });
         saveDatabase();
+        if (state.backendConnected) {
+          void apiRequest('/api/channels', {
+            method: 'PUT',
+            body: JSON.stringify({ channels: state.db.channels, posts: state.db.posts }),
+          }).catch(() => {});
+        }
         renderAll();
         showToast('Channel updated.');
       }
@@ -2545,6 +2700,12 @@
             p.channels = p.channels.filter((c) => c !== chObj.name);
           });
           saveDatabase();
+          if (state.backendConnected) {
+            void apiRequest('/api/channels', {
+              method: 'PUT',
+              body: JSON.stringify({ channels: state.db.channels, posts: state.db.posts }),
+            }).catch(() => {});
+          }
           renderAll();
           showToast('Channel removed.');
         },
@@ -2570,6 +2731,12 @@
       });
       nameInput.value = '';
       saveDatabase();
+      if (state.backendConnected) {
+        void apiRequest('/api/channels', {
+          method: 'PUT',
+          body: JSON.stringify({ channels: state.db.channels }),
+        }).catch(() => {});
+      }
       renderAll();
       showToast(`Added "${name}".`);
     });
@@ -2586,6 +2753,12 @@
       state.pagination.rowsPerPage = rowsPerPage;
       state.pagination.page = 1;
       saveDatabase();
+      if (state.backendConnected) {
+        void apiRequest('/api/settings', {
+          method: 'PUT',
+          body: JSON.stringify(state.db.settings),
+        }).catch(() => {});
+      }
       renderAll();
       showToast('Preferences saved.');
     });
@@ -2639,6 +2812,28 @@
     bindEvents();
     if (!applyHashRoute()) {
       setActiveView('planner');
+    }
+    if (!state.previewMode) {
+      void syncFromBackend().then((connected) => {
+        if (connected && !state.backendSyncTimer && typeof setInterval === 'function') {
+          state.backendSyncTimer = setInterval(() => {
+            const modalOpen =
+              !document.getElementById('postModalOverlay').hidden ||
+              !document.getElementById('confirmModalOverlay').hidden ||
+              !document.getElementById('shareModalOverlay').hidden;
+            const activeTag = document.activeElement?.tagName;
+            const editingInline = activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA';
+            if (
+              !state.previewMode &&
+              !modalOpen &&
+              !editingInline &&
+              document.visibilityState !== 'hidden'
+            ) {
+              void syncFromBackend();
+            }
+          }, 15000);
+        }
+      });
     }
   });
 })();

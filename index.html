@@ -75,8 +75,17 @@
 
       <div class="sidebar-footer">
         <div class="sidebar-summary-pill">
-          <span class="summary-dot"></span>
-          <span class="nav-label" id="sidebarStatsHint">Synced locally</span>
+          <span class="summary-dot" id="backendStatusDot"></span>
+          <span class="nav-label" id="sidebarStatsHint">Connecting...</span>
+          <button
+            type="button"
+            class="icon-btn sidebar-sync-btn nav-label"
+            id="syncBackendBtn"
+            title="Sync latest changes from backend"
+            aria-label="Sync from backend"
+          >
+            <i data-lucide="refresh-cw"></i>
+          </button>
         </div>
       </div>
     </aside>
@@ -757,8 +766,17 @@
         <p class="confirm-message" id="shareTaskCount">
           Anyone with this link can view a read-only preview of this month's tasks.
         </p>
+        <div class="field-group" id="shareLiveLinkGroup">
+          <span>Live Team Calendar Link (Updates Automatically via Backend)</span>
+          <div class="url-input-group">
+            <input type="text" id="shareLiveLinkInput" readonly aria-label="Live team calendar link" />
+            <button type="button" class="btn btn-secondary btn-sm" id="copyShareLiveLinkBtn">
+              Copy
+            </button>
+          </div>
+        </div>
         <div class="field-group">
-          <span>Shareable Monthly Link</span>
+          <span>Read-Only Snapshot Link (Works Anywhere)</span>
           <div class="url-input-group">
             <input type="text" id="shareLinkInput" readonly aria-label="Shareable monthly link" />
             <button type="button" class="btn btn-primary btn-sm" id="copyShareLinkBtn">
