@@ -1779,9 +1779,30 @@
     return { url: `${base}#preview=${token}`, count: monthPosts.length };
   }
 
+  function buildShortMonthlyPreviewUrl(year, monthIndex) {
+    const base =
+      window.location && window.location.href
+        ? window.location.href.split('#')[0]
+        : 'http://127.0.0.1:4180/';
+    return `${base}#p=${year}-${pad2(monthIndex + 1)}`;
+  }
+
   function applyHashRoute() {
     const hash = (window.location && window.location.hash) || '';
-    if (hash.startsWith('#preview=')) {
+    if (hash.startsWith('#p=')) {
+      const [yStr, mStr] = hash.slice('#p='.length).split('-');
+      const y = Number(yStr);
+      const m = Number(mStr) - 1;
+      if (y >= 2000 && m >= 0 && m <= 11) {
+        state.previewMode = true;
+        state.previewPosts = null;
+        state.calendar.year = y;
+        state.calendar.month = m;
+        state.calendar.mode = 'month';
+        setActiveView('calendar');
+        return true;
+      }
+    } else if (hash.startsWith('#preview=')) {
       try {
         const token = hash.slice('#preview='.length);
         const decoded = JSON.parse(fromBase64Url(token));
@@ -1834,33 +1855,21 @@
 
   function openShareModal() {
     const { year, month } = state.calendar;
-    const { url, count } = buildMonthlyShareUrl(year, month);
+    const { start, end } = getMonthRange(year, month);
+    const count = state.db.posts.filter((p) => p.publishDate >= start && p.publishDate <= end).length;
     const label = `${MONTHS_LONG[month]} ${year}`;
-    const base =
-      window.location && window.location.href
-        ? window.location.href.split('#')[0]
-        : 'http://127.0.0.1:4180/';
-    const liveUrl = `${base}#calendar/${year}-${pad2(month + 1)}`;
+    const shortUrl = buildShortMonthlyPreviewUrl(year, month);
 
     document.getElementById('shareMonthLabel').textContent = `${label} · ${count} task${
       count === 1 ? '' : 's'
     }`;
     document.getElementById('shareTaskCount').textContent =
       count === 0
-        ? `No tasks are scheduled in ${label} yet.`
-        : `Share either the live backend calendar link or a read-only snapshot of all ${count} tasks for ${label}.`;
+        ? `No tasks are scheduled in ${label} yet. Sharing this link shows an empty ${label} calendar.`
+        : `Colleagues opening this short link will see a read-only preview of all ${count} tasks for ${label}.`;
 
-    const liveGroup = document.getElementById('shareLiveLinkGroup');
-    if (liveGroup) {
-      liveGroup.hidden = !state.backendConnected;
-    }
-    const liveInput = document.getElementById('shareLiveLinkInput');
-    if (liveInput) {
-      liveInput.value = liveUrl;
-    }
-
-    document.getElementById('shareLinkInput').value = url;
-    document.getElementById('openSharePreviewLink').href = state.backendConnected ? liveUrl : url;
+    document.getElementById('shareLinkInput').value = shortUrl;
+    document.getElementById('openSharePreviewLink').href = shortUrl;
     document.getElementById('shareModalOverlay').hidden = false;
     refreshIcons();
     document.getElementById('shareLinkInput').select();
@@ -2461,20 +2470,17 @@
       void syncFromBackend({ showFeedback: true });
     });
 
-    document.getElementById('copyShareLiveLinkBtn').addEventListener('click', async () => {
-      const input = document.getElementById('shareLiveLinkInput');
-      const val = input.value;
+    document.getElementById('copyOfflineSnapshotBtn').addEventListener('click', async () => {
+      const { url } = buildMonthlyShareUrl(state.calendar.year, state.calendar.month);
       try {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          await navigator.clipboard.writeText(val);
-        } else {
-          input.select();
-          document.execCommand('copy');
+          await navigator.clipboard.writeText(url);
         }
-        showToast('Live team calendar link copied.');
+        showToast('Offline snapshot URL copied to clipboard.');
       } catch {
-        input.select();
-        showToast('Press Ctrl+C to copy the link.');
+        document.getElementById('shareLinkInput').value = url;
+        document.getElementById('shareLinkInput').select();
+        showToast('Snapshot URL placed in box — press Ctrl+C to copy.');
       }
     });
 
@@ -2813,7 +2819,8 @@
     if (!applyHashRoute()) {
       setActiveView('planner');
     }
-    if (!state.previewMode) {
+    // Sync from backend when in full workspace OR when viewing a short #p=YYYY-MM live preview
+    if (!state.previewMode || !state.previewPosts) {
       void syncFromBackend().then((connected) => {
         if (connected && !state.backendSyncTimer && typeof setInterval === 'function') {
           state.backendSyncTimer = setInterval(() => {
@@ -2824,7 +2831,7 @@
             const activeTag = document.activeElement?.tagName;
             const editingInline = activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA';
             if (
-              !state.previewMode &&
+              (!state.previewMode || !state.previewPosts) &&
               !modalOpen &&
               !editingInline &&
               document.visibilityState !== 'hidden'

@@ -770,19 +770,10 @@
         <p class="confirm-message" id="shareTaskCount">
           Anyone with this link can view a read-only preview of this month's tasks.
         </p>
-        <div class="field-group" id="shareLiveLinkGroup">
-          <span>Live Team Calendar Link (Updates Automatically via Backend)</span>
-          <div class="url-input-group">
-            <input type="text" id="shareLiveLinkInput" readonly aria-label="Live team calendar link" />
-            <button type="button" class="btn btn-secondary btn-sm" id="copyShareLiveLinkBtn">
-              Copy
-            </button>
-          </div>
-        </div>
         <div class="field-group">
-          <span>Read-Only Snapshot Link (Works Anywhere)</span>
+          <span>Short Monthly Preview Link</span>
           <div class="url-input-group">
-            <input type="text" id="shareLinkInput" readonly aria-label="Shareable monthly link" />
+            <input type="text" id="shareLinkInput" readonly aria-label="Short monthly preview link" />
             <button type="button" class="btn btn-primary btn-sm" id="copyShareLinkBtn">
               Copy
             </button>
@@ -791,11 +782,14 @@
         <div class="share-tip-box" id="shareTipBox">
           <strong>Tip for sharing with colleagues:</strong>
           <span>
-            On the same office Wi-Fi, share using your local network URL
-            (<code>http://192.168.100.92:4180/...</code>). For remote colleagues, deploy to GitHub Pages.
+            Send this short link directly on chat or email. On office Wi-Fi use
+            <code>http://192.168.100.92:4180/#p=YYYY-MM</code>.
           </span>
         </div>
         <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" id="copyOfflineSnapshotBtn" title="Copy a self-contained offline snapshot URL">
+            Copy Snapshot URL
+          </button>
           <a
             href="#"
             target="_blank"
@@ -804,7 +798,7 @@
             id="openSharePreviewLink"
           >
             <i data-lucide="external-link"></i>
-            <span>Open Preview Tab</span>
+            <span>Open Preview</span>
           </a>
           <button type="button" class="btn btn-primary" id="shareDoneBtn">Done</button>
         </div>
