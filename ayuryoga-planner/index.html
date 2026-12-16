@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayuryoga Social Media Content Planner</title>
+  <title>Social Media Content Planner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -25,13 +25,13 @@
         <a href="#planner" class="brand" id="brandHomeLink">
           <img
             src="assets/logo.png"
-            alt="Ayuryoga International Logo"
+            alt="Social Media Content Planner Logo"
             class="brand-logo"
             width="36"
             height="36"
           />
           <div class="brand-text">
-            <span class="brand-org">Ayuryoga International</span>
+            <span class="brand-org">Marketing Workspace</span>
             <span class="brand-title">Content Planner</span>
           </div>
         </a>
@@ -95,7 +95,7 @@
             <i data-lucide="menu"></i>
           </button>
           <div>
-            <p class="topbar-eyebrow" id="pageEyebrow">Ayuryoga International</p>
+            <p class="topbar-eyebrow" id="pageEyebrow">Marketing Workspace</p>
             <h1 class="topbar-title" id="pageTitle">Content Planner</h1>
           </div>
         </div>
@@ -338,9 +338,13 @@
             </div>
 
             <div class="calendar-view-toggle">
-              <button type="button" class="btn btn-secondary btn-sm" id="calAutoPlanBtn" title="Generate weekly Ayuryoga tasks for this month">
+              <button type="button" class="btn btn-secondary btn-sm" id="calAutoPlanBtn" title="Generate weekly content tasks for this month">
                 <i data-lucide="sparkles"></i>
                 <span>Auto-Plan Month</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="calShareBtn" title="Create a shareable monthly preview link for colleagues">
+                <i data-lucide="share-2"></i>
+                <span>Share Preview</span>
               </button>
               <div class="segmented-control" role="tablist" aria-label="Calendar views">
                 <button
@@ -369,6 +373,20 @@
                 </button>
               </div>
             </div>
+          </div>
+
+          <!-- Read-Only Shared Preview Banner -->
+          <div class="preview-banner" id="previewModeBanner" hidden>
+            <div class="preview-banner-left">
+              <i data-lucide="eye"></i>
+              <div>
+                <strong id="previewBannerTitle">Monthly Task Preview (Read-Only)</strong>
+                <span id="previewBannerSubtitle">Shared snapshot for team review.</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="exitPreviewBtn">
+              Open Full Workspace
+            </button>
           </div>
 
           <!-- Calendar Task Organizer Bar: Filters, Legend & Progress -->
@@ -453,7 +471,7 @@
                 <input
                   type="color"
                   id="newChannelColor"
-                  value="#0C383B"
+                  value="#3D52B6"
                   aria-label="New channel colour"
                   title="Tag colour"
                 />
@@ -708,6 +726,95 @@
           <button type="button" class="btn btn-danger" id="confirmProceedBtn">Confirm</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Share Monthly Preview Modal -->
+  <div
+    class="modal-overlay"
+    id="shareModalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shareModalTitle"
+    hidden
+  >
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="shareModalTitle">Share Monthly Preview</h2>
+          <p class="modal-subtitle" id="shareMonthLabel">December 2026</p>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          id="shareModalCloseBtn"
+          aria-label="Close share dialog"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-message" id="shareTaskCount">
+          Anyone with this link can view a read-only preview of this month's tasks.
+        </p>
+        <div class="field-group">
+          <span>Shareable Monthly Link</span>
+          <div class="url-input-group">
+            <input type="text" id="shareLinkInput" readonly aria-label="Shareable monthly link" />
+            <button type="button" class="btn btn-primary btn-sm" id="copyShareLinkBtn">
+              Copy
+            </button>
+          </div>
+        </div>
+        <div class="share-tip-box" id="shareTipBox">
+          <strong>Tip for sharing with colleagues:</strong>
+          <span>
+            On the same office Wi-Fi, share using your local network URL
+            (<code>http://192.168.100.92:4180/...</code>). For remote colleagues, deploy to GitHub Pages.
+          </span>
+        </div>
+        <div class="modal-footer">
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+            id="openSharePreviewLink"
+          >
+            <i data-lucide="external-link"></i>
+            <span>Open Preview Tab</span>
+          </a>
+          <button type="button" class="btn btn-primary" id="shareDoneBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Read-Only Preview Task Detail Modal -->
+  <div
+    class="modal-overlay"
+    id="previewDetailModalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="previewDetailTitle"
+    hidden
+  >
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="previewDetailTitle">Task Details</h2>
+          <p class="modal-subtitle" id="previewDetailDate"></p>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          id="previewDetailCloseBtn"
+          aria-label="Close task details"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="previewDetailBody"></div>
     </div>
   </div>
 

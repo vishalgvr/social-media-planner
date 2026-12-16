@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Ayuryoga Social Media Content Planner - Vanilla JavaScript Application
+   Social Media Content Planner - Vanilla JavaScript Application
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'ayuryoga_planner_db_v1';
+  const STORAGE_KEY = 'social_media_planner_db_v1';
+  const LEGACY_STORAGE_KEY = 'ayuryoga_planner_db_v1';
   const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const MONTHS_LONG = [
     'January', 'February', 'March', 'April', 'May', 'June',
@@ -100,8 +101,8 @@
   }
 
   function hexToRgba(hex, alpha) {
-    const clean = (hex || '#0C383B').replace('#', '');
-    if (clean.length !== 6) return `rgba(12, 56, 59, ${alpha})`;
+    const clean = (hex || '#3D52B6').replace('#', '');
+    if (clean.length !== 6) return `rgba(61, 82, 182, ${alpha})`;
     const r = parseInt(clean.slice(0, 2), 16);
     const g = parseInt(clean.slice(2, 4), 16);
     const b = parseInt(clean.slice(4, 6), 16);
@@ -109,7 +110,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Sample Data Builder (Dec 2026 + Full 2027 Ayuryoga Schedule)
+     Sample Data Builder (Dec 2026 + Full 2027 Schedule)
      ------------------------------------------------------------------------ */
   function create2026DecPosts(nowIso) {
     return [
@@ -121,7 +122,7 @@
         status: 'Published',
         published: true,
         type: 'Story',
-        link: 'https://www.instagram.com/stories/ayuryoga-immunity',
+        link: 'https://www.instagram.com/stories/wellness-immunity',
         priority: 'Normal',
         assignee: 'Social Media Coordinator',
         notes: '3-frame herbal immunity morning routine',
@@ -136,7 +137,7 @@
         status: 'Published',
         published: true,
         type: 'Video',
-        link: 'https://www.youtube.com/watch?v=ayuryoga-vaidyaratnam',
+        link: 'https://www.youtube.com/watch?v=traditional-wellness',
         priority: 'High',
         assignee: 'Videographer',
         notes: 'Traditional formulation heritage reel',
@@ -151,7 +152,7 @@
         status: 'Published',
         published: true,
         type: 'Carousel',
-        link: 'https://www.instagram.com/p/ayuryoga-vata-care',
+        link: 'https://www.instagram.com/p/winter-vata-care',
         priority: 'Normal',
         assignee: 'Graphic Designer',
         notes: '5-slide Vata balancing checklist',
@@ -166,7 +167,7 @@
         status: 'Published',
         published: true,
         type: 'Video',
-        link: 'https://www.youtube.com/watch?v=ayuryoga-doctors-talk',
+        link: 'https://www.youtube.com/watch?v=doctors-talk-lifestyle',
         priority: 'High',
         assignee: 'Dr. Nair & Videographer',
         notes: 'Weekly physician talk episode',
@@ -181,7 +182,7 @@
         status: 'Published',
         published: true,
         type: 'Video',
-        link: 'https://www.instagram.com/reel/ayuryoga-testimonial',
+        link: 'https://www.instagram.com/reel/client-testimonial',
         priority: 'Normal',
         assignee: 'Content Editor',
         notes: 'Guest recovery interview',
@@ -196,7 +197,7 @@
         status: 'Published',
         published: true,
         type: 'Story',
-        link: 'https://www.instagram.com/stories/ayuryoga',
+        link: 'https://www.instagram.com/stories/daily-health-tip',
         priority: 'Normal',
         assignee: 'Marketing Manager',
         notes: 'Warm water & ginger morning tip',
@@ -419,6 +420,8 @@
       channel: '',
     },
     draggedPostId: null,
+    previewMode: false,
+    previewPosts: null,
     modalChannelSelection: [],
     confirmCallback: null,
   };
@@ -451,7 +454,7 @@
 
   function loadDatabase() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.posts)) {
@@ -677,10 +680,10 @@
      Navigation & Layout
      ------------------------------------------------------------------------ */
   const VIEW_META = {
-    dashboard: { title: 'Dashboard', eyebrow: 'Ayuryoga International · Overview' },
-    planner: { title: 'Content Planner', eyebrow: 'Ayuryoga International · Main Workspace' },
-    calendar: { title: 'Content Calendar', eyebrow: 'Ayuryoga International · Monthly Schedule' },
-    settings: { title: 'Settings', eyebrow: 'Ayuryoga International · Configuration' },
+    dashboard: { title: 'Dashboard', eyebrow: 'Marketing Workspace · Overview' },
+    planner: { title: 'Content Planner', eyebrow: 'Marketing Workspace · Main Workspace' },
+    calendar: { title: 'Content Calendar', eyebrow: 'Marketing Workspace · Monthly Schedule' },
+    settings: { title: 'Settings', eyebrow: 'Marketing Workspace · Configuration' },
   };
 
   function setActiveView(viewName) {
@@ -732,7 +735,7 @@
     const found = state.db.channels.find(
       (c) => c.name.toLowerCase() === String(channelName).toLowerCase()
     );
-    return found ? found.color : '#0C383B';
+    return found ? found.color : '#3D52B6';
   }
 
   function renderChannelPickerHtml(selectedChannels, contextAttr) {
@@ -1115,9 +1118,15 @@
     }
   }
 
+  function getCalendarSourcePosts() {
+    return state.previewMode && Array.isArray(state.previewPosts)
+      ? state.previewPosts
+      : state.db.posts;
+  }
+
   function getCalendarFilteredPosts() {
     const { status, type, channel } = state.calendarFilters;
-    return state.db.posts.filter((p) => {
+    return getCalendarSourcePosts().filter((p) => {
       if (status && p.status !== status) return false;
       if (type && p.type !== type) return false;
       if (channel && !p.channels.includes(channel)) return false;
@@ -1323,6 +1332,18 @@
     document.getElementById('calendarListView').hidden = mode !== 'list';
     document.getElementById('calendarYearView').hidden = mode !== 'year';
 
+    const appShell = document.getElementById('appShell');
+    const previewBanner = document.getElementById('previewModeBanner');
+    if (appShell && previewBanner) {
+      appShell.classList.toggle('is-preview-mode', state.previewMode);
+      previewBanner.hidden = !state.previewMode;
+      if (state.previewMode) {
+        document.getElementById(
+          'previewBannerTitle'
+        ).textContent = `Shared Monthly Preview · ${MONTHS_LONG[month]} ${year} (Read-Only)`;
+      }
+    }
+
     // Update organizer progress bar for active month (or full year in Year mode)
     const periodRange =
       mode === 'year'
@@ -1389,8 +1410,8 @@
 
             return `
               <div
-                class="calendar-event-pill ${p.published ? 'is-done' : ''}"
-                draggable="true"
+                class="calendar-event-pill pill-${p.status.toLowerCase()} ${p.published ? 'is-done' : ''}"
+                draggable="${state.previewMode ? 'false' : 'true'}"
                 data-cal-post-id="${escapeHtml(p.id)}"
                 title="${escapeHtml(tooltipParts.join(' | '))}"
               >
@@ -1400,6 +1421,7 @@
                   data-action="toggle-cal-done"
                   data-post-id="${escapeHtml(p.id)}"
                   ${p.published ? 'checked' : ''}
+                  ${state.previewMode ? 'disabled' : ''}
                   aria-label="Toggle published for ${escapeHtml(p.title)}"
                 />
                 <span class="type-dot ${getTypeIndicatorClass(p.type)}"></span>
@@ -1468,6 +1490,7 @@
                           data-action="toggle-cal-done"
                           data-post-id="${escapeHtml(p.id)}"
                           ${p.published ? 'checked' : ''}
+                          ${state.previewMode ? 'disabled' : ''}
                           aria-label="Toggle published for ${escapeHtml(p.title)}"
                         />
                       </td>
@@ -1599,6 +1622,178 @@
   }
 
   /* ------------------------------------------------------------------------
+     Shareable Monthly Preview (Hash Snapshot Encoding / Decoding)
+     ------------------------------------------------------------------------ */
+  function toBase64Url(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 1) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function fromBase64Url(b64url) {
+    const padded = b64url.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64url.length + 3) % 4);
+    const bin = atob(padded);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return new TextDecoder().decode(bytes);
+  }
+
+  function buildMonthlyShareUrl(year, monthIndex) {
+    const { start, end } = getMonthRange(year, monthIndex);
+    const monthPosts = state.db.posts
+      .filter((p) => p.publishDate >= start && p.publishDate <= end)
+      .map((p) => ({
+        i: p.id,
+        t: p.title,
+        d: p.publishDate,
+        c: p.channels,
+        s: p.status,
+        p: p.published ? 1 : 0,
+        y: p.type,
+        l: p.link,
+        r: p.priority,
+        a: p.assignee,
+        n: p.notes,
+      }));
+
+    const payload = JSON.stringify({ y: year, m: monthIndex, p: monthPosts });
+    const token = toBase64Url(payload);
+    const base =
+      window.location && window.location.href
+        ? window.location.href.split('#')[0]
+        : 'http://127.0.0.1:4180/';
+    return { url: `${base}#preview=${token}`, count: monthPosts.length };
+  }
+
+  function applyHashRoute() {
+    const hash = (window.location && window.location.hash) || '';
+    if (hash.startsWith('#preview=')) {
+      try {
+        const token = hash.slice('#preview='.length);
+        const decoded = JSON.parse(fromBase64Url(token));
+        if (decoded && Array.isArray(decoded.p)) {
+          state.previewMode = true;
+          state.calendar.year = Number(decoded.y) || new Date().getFullYear();
+          state.calendar.month = Number(decoded.m ?? 0);
+          state.calendar.mode = 'month';
+          state.previewPosts = decoded.p.map((x) =>
+            normalizePost({
+              id: x.i,
+              title: x.t,
+              publishDate: x.d,
+              channels: x.c,
+              status: x.s,
+              published: Boolean(x.p),
+              type: x.y,
+              link: x.l,
+              priority: x.r,
+              assignee: x.a,
+              notes: x.n,
+            })
+          );
+          setActiveView('calendar');
+          return true;
+        }
+      } catch (err) {
+        console.error('Invalid preview hash:', err);
+        showToast('Preview link could not be decoded.', true);
+      }
+    } else if (hash.startsWith('#calendar/')) {
+      const [yStr, mStr] = hash.slice('#calendar/'.length).split('-');
+      const y = Number(yStr);
+      const m = Number(mStr) - 1;
+      if (y >= 2000 && m >= 0 && m <= 11) {
+        state.previewMode = false;
+        state.previewPosts = null;
+        state.calendar.year = y;
+        state.calendar.month = m;
+        state.calendar.mode = 'month';
+        setActiveView('calendar');
+        return true;
+      }
+    }
+
+    state.previewMode = false;
+    state.previewPosts = null;
+    return false;
+  }
+
+  function openShareModal() {
+    const { year, month } = state.calendar;
+    const { url, count } = buildMonthlyShareUrl(year, month);
+    const label = `${MONTHS_LONG[month]} ${year}`;
+
+    document.getElementById('shareMonthLabel').textContent = `${label} · ${count} task${
+      count === 1 ? '' : 's'
+    }`;
+    document.getElementById('shareTaskCount').textContent =
+      count === 0
+        ? `No tasks are scheduled in ${label} yet. Sharing this link shows an empty ${label} calendar.`
+        : `Colleagues opening this link will see a read-only preview of all ${count} tasks for ${label}.`;
+    document.getElementById('shareLinkInput').value = url;
+    document.getElementById('openSharePreviewLink').href = url;
+    document.getElementById('shareModalOverlay').hidden = false;
+    refreshIcons();
+    document.getElementById('shareLinkInput').select();
+  }
+
+  function closeShareModal() {
+    document.getElementById('shareModalOverlay').hidden = true;
+  }
+
+  function openPreviewDetailModal(post) {
+    document.getElementById('previewDetailTitle').textContent = post.title;
+    document.getElementById('previewDetailDate').textContent = formatDateDDMMMYYYY(post.publishDate);
+    document.getElementById('previewDetailBody').innerHTML = `
+      <div class="preview-detail-grid">
+        <div class="preview-detail-row">
+          <span>Status</span>
+          <span class="badge badge-${post.status.toLowerCase()}">${escapeHtml(post.status)}</span>
+        </div>
+        <div class="preview-detail-row">
+          <span>Type</span>
+          <strong>${escapeHtml(post.type)}</strong>
+        </div>
+        <div class="preview-detail-row">
+          <span>Channels</span>
+          <span>${escapeHtml(post.channels.join(', ') || '—')}</span>
+        </div>
+        <div class="preview-detail-row">
+          <span>Priority</span>
+          <span>${escapeHtml(post.priority || 'Normal')}</span>
+        </div>
+        <div class="preview-detail-row">
+          <span>Assigned To</span>
+          <span>${escapeHtml(post.assignee || 'Unassigned')}</span>
+        </div>
+        ${
+          post.notes
+            ? `<div class="preview-detail-row"><span>Notes</span><span>${escapeHtml(post.notes)}</span></div>`
+            : ''
+        }
+        ${
+          isValidHttpUrl(post.link)
+            ? `<div class="preview-detail-row"><span>Post Link</span><a href="${escapeHtml(
+                post.link
+              )}" target="_blank" rel="noopener noreferrer" class="link-btn">Open Post</a></div>`
+            : ''
+        }
+      </div>
+    `;
+    document.getElementById('previewDetailModalOverlay').hidden = false;
+    refreshIcons();
+  }
+
+  function closePreviewDetailModal() {
+    document.getElementById('previewDetailModalOverlay').hidden = true;
+  }
+
+  /* ------------------------------------------------------------------------
      Export CSV / Export JSON / Import JSON (Section 5 & 9)
      ------------------------------------------------------------------------ */
   function escapeCsvCell(value) {
@@ -1638,13 +1833,13 @@
       );
     }
 
-    downloadFile(rows.join('\n'), `ayuryoga-content-planner-${toISODate(new Date())}.csv`, 'text/csv;charset=utf-8;');
+    downloadFile(rows.join('\n'), `social-media-content-planner-${toISODate(new Date())}.csv`, 'text/csv;charset=utf-8;');
     showToast('Content planner exported as CSV.');
   }
 
   function exportAllJson() {
     const json = JSON.stringify(state.db, null, 2);
-    downloadFile(json, `ayuryoga-planner-backup-${toISODate(new Date())}.json`, 'application/json');
+    downloadFile(json, `social-media-planner-backup-${toISODate(new Date())}.json`, 'application/json');
     showToast('Backup exported as JSON.');
   }
 
@@ -2121,6 +2316,47 @@
       autoPlanMonth(state.calendar.year, state.calendar.month);
     });
 
+    document.getElementById('calShareBtn').addEventListener('click', openShareModal);
+
+    document.getElementById('exitPreviewBtn').addEventListener('click', () => {
+      state.previewMode = false;
+      state.previewPosts = null;
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', window.location.pathname || '/');
+      } else if (window.location) {
+        window.location.hash = '';
+      }
+      renderAll();
+    });
+
+    document.getElementById('shareModalCloseBtn').addEventListener('click', closeShareModal);
+    document.getElementById('shareDoneBtn').addEventListener('click', closeShareModal);
+    document.getElementById('shareModalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'shareModalOverlay') closeShareModal();
+    });
+
+    document.getElementById('copyShareLinkBtn').addEventListener('click', async () => {
+      const input = document.getElementById('shareLinkInput');
+      const val = input.value;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(val);
+        } else {
+          input.select();
+          document.execCommand('copy');
+        }
+        showToast('Monthly preview link copied to clipboard.');
+      } catch {
+        input.select();
+        showToast('Press Ctrl+C to copy the link.');
+      }
+    });
+
+    document.getElementById('previewDetailCloseBtn').addEventListener('click', closePreviewDetailModal);
+    document.getElementById('previewDetailModalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'previewDetailModalOverlay') closePreviewDetailModal();
+    });
+
     document.getElementById('calFilterStatus').addEventListener('change', (e) => {
       state.calendarFilters.status = e.target.value;
       renderCalendar();
@@ -2151,7 +2387,7 @@
 
     calendarViewEl.addEventListener('change', (e) => {
       const checkbox = e.target.closest('[data-action="toggle-cal-done"]');
-      if (!checkbox) return;
+      if (!checkbox || state.previewMode) return;
       const postId = checkbox.dataset.postId;
       const post = state.db.posts.find((p) => p.id === postId);
       if (!post) return;
@@ -2186,10 +2422,18 @@
       const eventBtn = e.target.closest('[data-cal-post-id]');
       if (eventBtn) {
         e.stopPropagation();
-        const post = state.db.posts.find((p) => p.id === eventBtn.dataset.calPostId);
-        if (post) openPostModal({ post });
+        const post = getCalendarSourcePosts().find((p) => p.id === eventBtn.dataset.calPostId);
+        if (post) {
+          if (state.previewMode) {
+            openPreviewDetailModal(post);
+          } else {
+            openPostModal({ post });
+          }
+        }
         return;
       }
+
+      if (state.previewMode) return;
 
       const cell = e.target.closest('.calendar-cell[data-cal-date]');
       if (cell) {
@@ -2200,6 +2444,7 @@
     // Drag-and-drop rescheduling on Calendar Month Grid
     const calGridEl = document.getElementById('calendarGrid');
     calGridEl.addEventListener('dragstart', (e) => {
+      if (state.previewMode) return;
       const pill = e.target.closest('[data-cal-post-id]');
       if (!pill) return;
       state.draggedPostId = pill.dataset.calPostId;
@@ -2321,7 +2566,7 @@
       state.db.channels.push({
         id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '_' + Date.now().toString(36),
         name,
-        color: colorInput.value || '#0C383B',
+        color: colorInput.value || '#3D52B6',
       });
       nameInput.value = '';
       saveDatabase();
@@ -2369,6 +2614,10 @@
       if (e.key === 'Escape') {
         if (!document.getElementById('confirmModalOverlay').hidden) {
           closeConfirmModal();
+        } else if (!document.getElementById('shareModalOverlay').hidden) {
+          closeShareModal();
+        } else if (!document.getElementById('previewDetailModalOverlay').hidden) {
+          closePreviewDetailModal();
         } else if (!document.getElementById('postModalOverlay').hidden) {
           closePostModal();
         } else {
@@ -2376,6 +2625,10 @@
         }
       }
     });
+
+    if (window.addEventListener) {
+      window.addEventListener('hashchange', applyHashRoute);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -2384,6 +2637,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     loadDatabase();
     bindEvents();
-    setActiveView('planner');
+    if (!applyHashRoute()) {
+      setActiveView('planner');
+    }
   });
 })();
