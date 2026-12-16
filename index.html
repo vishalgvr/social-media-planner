@@ -1,18 +1,824 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ayuryoga Social Media Planner</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#F7F7EF] text-[#1A2421] antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Content Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a href="#planner" class="brand" id="brandHomeLink">
+          <img
+            src="assets/logo.png"
+            alt="Social Media Content Planner Logo"
+            class="brand-logo"
+            width="36"
+            height="36"
+          />
+          <div class="brand-text">
+            <span class="brand-org">Marketing Workspace</span>
+            <span class="brand-title">Content Planner</span>
+          </div>
+        </a>
+        <button
+          type="button"
+          class="icon-btn sidebar-collapse-btn"
+          id="sidebarCollapseBtn"
+          aria-label="Toggle sidebar"
+          title="Collapse sidebar"
+        >
+          <i data-lucide="panel-left-close"></i>
+        </button>
+        <button
+          type="button"
+          class="icon-btn sidebar-mobile-close"
+          id="sidebarMobileClose"
+          aria-label="Close navigation menu"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" role="navigation">
+        <button type="button" class="nav-item" data-view="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button type="button" class="nav-item active" data-view="planner">
+          <i data-lucide="table-2"></i>
+          <span class="nav-label">Content Planner</span>
+        </button>
+        <button type="button" class="nav-item" data-view="calendar">
+          <i data-lucide="calendar-days"></i>
+          <span class="nav-label">Calendar</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <i data-lucide="settings"></i>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-summary-pill">
+          <span class="summary-dot"></span>
+          <span class="nav-label" id="sidebarStatsHint">Synced locally</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Mobile / Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open navigation menu"
+          >
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <p class="topbar-eyebrow" id="pageEyebrow">Marketing Workspace</p>
+            <h1 class="topbar-title" id="pageTitle">Content Planner</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-primary" id="topAddPostBtn">
+            <i data-lucide="plus"></i>
+            <span>Add New Post</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view-section" id="view-dashboard" hidden>
+          <div class="kpi-grid" id="dashboardKpiGrid"></div>
+
+          <div class="dashboard-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Monthly Publishing Overview</h2>
+                  <p class="card-subtitle" id="dashboardMonthLabel"></p>
+                </div>
+                <span class="pill-badge" id="dashboardMonthRate">0% published</span>
+              </div>
+              <div class="monthly-overview-stats" id="monthlyOverviewStats"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Weekly Publishing Targets</h2>
+                  <p class="card-subtitle" id="dashboardWeekLabel"></p>
+                </div>
+                <span class="card-hint">Counts published posts only</span>
+              </div>
+              <div class="targets-list" id="weeklyTargetsList"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-lists-grid">
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Upcoming Posts</h2>
+                <button type="button" class="link-btn" data-jump-filter="Scheduled">
+                  View in Planner
+                </button>
+              </div>
+              <div id="upcomingPostsList" class="mini-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Recently Published</h2>
+                <button type="button" class="link-btn" data-jump-filter="Published">
+                  View in Planner
+                </button>
+              </div>
+              <div id="recentPublishedList" class="mini-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Overdue Unpublished</h2>
+                <span class="badge badge-postponed" id="overdueBadgeCount">0</span>
+              </div>
+              <div id="overduePostsList" class="mini-list"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Channel-Wise Publishing Summary</h2>
+                <p class="card-subtitle">Published posts distributed per social platform</p>
+              </div>
+            </div>
+            <div id="channelSummaryGrid" class="channel-summary-grid"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 2: CONTENT PLANNER (MAIN WORKSPACE) -->
+        <section class="view-section" id="view-planner">
+          <div class="planner-header-bar">
+            <div>
+              <h2 class="section-heading">Monthly Content Table</h2>
+              <p class="section-subheading">
+                Edit titles, dates, channels, statuses, and links inline—changes save automatically.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" id="plannerAddPostBtn">
+              <i data-lucide="plus"></i>
+              <span>+ Add New Post</span>
+            </button>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="card toolbar-card">
+            <div class="toolbar-row">
+              <div class="search-field">
+                <i data-lucide="search"></i>
+                <input
+                  type="search"
+                  id="searchTitleInput"
+                  placeholder="Search by post title..."
+                  aria-label="Search by post title"
+                />
+              </div>
+
+              <div class="filter-group">
+                <input
+                  type="date"
+                  id="filterDateInput"
+                  aria-label="Filter by publish date"
+                  title="Filter by publish date"
+                />
+                <select id="filterChannelSelect" aria-label="Filter by channel">
+                  <option value="">All Channels</option>
+                </select>
+                <select id="filterStatusSelect" aria-label="Filter by status">
+                  <option value="">All Statuses</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Published">Published</option>
+                  <option value="Postponed">Postponed</option>
+                </select>
+                <select id="filterTypeSelect" aria-label="Filter by type of post">
+                  <option value="">All Types</option>
+                  <option value="Image">Image</option>
+                  <option value="Video">Video</option>
+                  <option value="Carousel">Carousel</option>
+                  <option value="Story">Story</option>
+                  <option value="Link Post">Link Post</option>
+                </select>
+                <button type="button" class="btn btn-secondary" id="clearFiltersBtn">
+                  <i data-lucide="rotate-ccw"></i>
+                  <span>Clear Filters</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="exportCsvBtn">
+                  <i data-lucide="download"></i>
+                  <span>Export CSV</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table Card -->
+          <div class="card table-card">
+            <div class="table-responsive">
+              <table class="planner-table" id="plannerTable">
+                <thead>
+                  <tr>
+                    <th class="col-title">Post Title</th>
+                    <th class="col-date">Publish Date</th>
+                    <th class="col-channel">Channel</th>
+                    <th class="col-status">Status</th>
+                    <th class="col-published">Published</th>
+                    <th class="col-type">Type of Post</th>
+                    <th class="col-link">Link to Post</th>
+                    <th class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="plannerTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="empty-state" id="plannerEmptyState" hidden>
+              <i data-lucide="file-text"></i>
+              <h3>No matching posts found</h3>
+              <p>Try clearing your filters or create a new social media post.</p>
+              <button type="button" class="btn btn-primary" id="emptyAddPostBtn">
+                + Add New Post
+              </button>
+            </div>
+
+            <!-- Pagination Footer -->
+            <div class="table-footer" id="tableFooter">
+              <div class="table-meta" id="tableMeta">Showing 0 of 0 posts</div>
+              <div class="pagination-controls">
+                <label class="rows-per-page-label">
+                  <span>Rows:</span>
+                  <select id="rowsPerPageSelect" aria-label="Rows per page">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                  </select>
+                </label>
+                <div class="page-buttons">
+                  <button type="button" class="btn btn-outline btn-sm" id="prevPageBtn">
+                    Previous
+                  </button>
+                  <span class="page-indicator" id="pageIndicator">Page 1 of 1</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="nextPageBtn">
+                    Next
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: CALENDAR -->
+        <section class="view-section" id="view-calendar" hidden>
+          <div class="card calendar-toolbar">
+            <div class="calendar-nav-group">
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                id="calPrevMonthBtn"
+                aria-label="Previous month"
+              >
+                <i data-lucide="chevron-left"></i>
+              </button>
+              <div class="calendar-select-group">
+                <select id="calMonthSelect" aria-label="Select month"></select>
+                <select id="calYearSelect" aria-label="Select year">
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                id="calNextMonthBtn"
+                aria-label="Next month"
+              >
+                <i data-lucide="chevron-right"></i>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="calTodayBtn">
+                Today
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="calJumpDec2026Btn">
+                Dec 2026
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="calJump2027Btn">
+                2027 Plan
+              </button>
+            </div>
+
+            <div class="calendar-view-toggle">
+              <button type="button" class="btn btn-secondary btn-sm" id="calAutoPlanBtn" title="Generate weekly content tasks for this month">
+                <i data-lucide="sparkles"></i>
+                <span>Auto-Plan Month</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="calShareBtn" title="Create a shareable monthly preview link for colleagues">
+                <i data-lucide="share-2"></i>
+                <span>Share Preview</span>
+              </button>
+              <div class="segmented-control" role="tablist" aria-label="Calendar views">
+                <button
+                  type="button"
+                  class="seg-btn active"
+                  id="calModeMonthBtn"
+                  data-cal-mode="month"
+                >
+                  Month
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  id="calModeListBtn"
+                  data-cal-mode="list"
+                >
+                  List
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  id="calModeYearBtn"
+                  data-cal-mode="year"
+                >
+                  Year
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Read-Only Shared Preview Banner -->
+          <div class="preview-banner" id="previewModeBanner" hidden>
+            <div class="preview-banner-left">
+              <i data-lucide="eye"></i>
+              <div>
+                <strong id="previewBannerTitle">Monthly Task Preview (Read-Only)</strong>
+                <span id="previewBannerSubtitle">Shared snapshot for team review.</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="exitPreviewBtn">
+              Open Full Workspace
+            </button>
+          </div>
+
+          <!-- Calendar Task Organizer Bar: Filters, Legend & Progress -->
+          <div class="card calendar-organizer-bar" id="calendarOrganizerBar">
+            <div class="calendar-progress-wrap">
+              <div class="calendar-progress-info">
+                <strong id="calendarMonthTitle">December 2026</strong>
+                <span id="calendarMonthSummary">0 of 0 tasks completed (0%)</span>
+              </div>
+              <div class="progress-track calendar-progress-track">
+                <div class="progress-fill" id="calendarProgressFill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="calendar-filters-wrap">
+              <div class="calendar-legend">
+                <span class="legend-item"><span class="type-dot type-video"></span> Video</span>
+                <span class="legend-item"><span class="type-dot type-image"></span> Image</span>
+                <span class="legend-item"><span class="type-dot type-carousel"></span> Carousel</span>
+                <span class="legend-item"><span class="type-dot type-story"></span> Story</span>
+                <span class="legend-item"><span class="type-dot type-link"></span> Link Post</span>
+              </div>
+              <div class="calendar-filter-selects">
+                <select id="calFilterStatus" aria-label="Filter calendar by status">
+                  <option value="">All Statuses</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Published">Published</option>
+                  <option value="Postponed">Postponed</option>
+                </select>
+                <select id="calFilterType" aria-label="Filter calendar by type">
+                  <option value="">All Types</option>
+                  <option value="Image">Image</option>
+                  <option value="Video">Video</option>
+                  <option value="Carousel">Carousel</option>
+                  <option value="Story">Story</option>
+                  <option value="Link Post">Link Post</option>
+                </select>
+                <select id="calFilterChannel" aria-label="Filter calendar by channel">
+                  <option value="">All Channels</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card calendar-card" id="calendarMonthView">
+            <div class="calendar-weekdays">
+              <div>Mon</div>
+              <div>Tue</div>
+              <div>Wed</div>
+              <div>Thu</div>
+              <div>Fri</div>
+              <div>Sat</div>
+              <div>Sun</div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+
+          <div class="card calendar-list-card" id="calendarListView" hidden>
+            <div id="calendarListContent"></div>
+          </div>
+
+          <div id="calendarYearView" class="calendar-year-grid" hidden></div>
+        </section>
+
+        <!-- VIEW 4: SETTINGS -->
+        <section class="view-section" id="view-settings" hidden>
+          <div class="settings-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Social Media Channels</h2>
+                  <p class="card-subtitle">
+                    Customize channel names, tag colours, or add new platforms.
+                  </p>
+                </div>
+              </div>
+
+              <div id="settingsChannelsList" class="settings-channels-list"></div>
+
+              <form id="addChannelForm" class="inline-add-form">
+                <input
+                  type="color"
+                  id="newChannelColor"
+                  value="#3D52B6"
+                  aria-label="New channel colour"
+                  title="Tag colour"
+                />
+                <input
+                  type="text"
+                  id="newChannelName"
+                  placeholder="Add new platform (e.g. Pinterest)"
+                  aria-label="New platform name"
+                  required
+                />
+                <button type="submit" class="btn btn-primary btn-sm">Add Channel</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Targets &amp; Table Preferences</h2>
+                  <p class="card-subtitle">
+                    Default weekly publishing goals and planner table pagination.
+                  </p>
+                </div>
+              </div>
+
+              <form id="settingsPreferencesForm" class="settings-form">
+                <div class="form-row-3">
+                  <label class="field-group">
+                    <span>Videos / Week</span>
+                    <input type="number" id="settingTargetVideos" min="0" required />
+                  </label>
+                  <label class="field-group">
+                    <span>Posts / Week</span>
+                    <input type="number" id="settingTargetPosts" min="0" required />
+                  </label>
+                  <label class="field-group">
+                    <span>Stories / Week</span>
+                    <input type="number" id="settingTargetStories" min="0" required />
+                  </label>
+                </div>
+
+                <label class="field-group">
+                  <span>Default Posts Per Page</span>
+                  <select id="settingPageSize">
+                    <option value="5">5 posts</option>
+                    <option value="10">10 posts</option>
+                    <option value="20">20 posts</option>
+                    <option value="50">50 posts</option>
+                  </select>
+                </label>
+
+                <div class="form-actions-end">
+                  <button type="submit" class="btn btn-primary">Save Preferences</button>
+                </div>
+              </form>
+
+              <hr class="divider" />
+
+              <div class="data-backup-section">
+                <h3 class="subsection-title">Data Backup &amp; Portability</h3>
+                <p class="card-subtitle">
+                  All records are automatically saved to browser localStorage in a database-ready JSON schema.
+                </p>
+                <div class="backup-buttons">
+                  <button type="button" class="btn btn-outline" id="exportJsonBtn">
+                    <i data-lucide="file-json"></i>
+                    <span>Export JSON</span>
+                  </button>
+                  <label class="btn btn-outline file-upload-btn">
+                    <i data-lucide="upload"></i>
+                    <span>Import JSON</span>
+                    <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+                  </label>
+                  <button type="button" class="btn btn-outline" id="settingsExportCsvBtn">
+                    <i data-lucide="download"></i>
+                    <span>Export CSV</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Post Modal -->
+  <div
+    class="modal-overlay"
+    id="postModalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="postModalTitle"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="postModalTitle">Add New Post</h2>
+          <p class="modal-subtitle">All seven planner fields save directly to storage.</p>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          id="postModalCloseBtn"
+          aria-label="Close modal"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="postModalForm" class="modal-body" novalidate>
+        <input type="hidden" id="modalPostId" />
+        <div class="form-error" id="modalFormError" hidden></div>
+
+        <label class="field-group">
+          <span>Post Title <strong class="req">*</strong></span>
+          <input
+            type="text"
+            id="modalPostTitle"
+            placeholder="e.g. Doctor's Talk – Benefits of Ayurvedic Lifestyle"
+            required
+          />
+        </label>
+
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Publish Date <strong class="req">*</strong></span>
+            <input type="date" id="modalPublishDate" required />
+          </label>
+
+          <label class="field-group">
+            <span>Type of Post</span>
+            <select id="modalPostType">
+              <option value="Image">Image</option>
+              <option value="Video">Video</option>
+              <option value="Carousel">Carousel</option>
+              <option value="Story">Story</option>
+              <option value="Link Post">Link Post</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <span>Channel (Multi-select)</span>
+          <div class="channel-picker" id="modalChannelPicker"></div>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Status</span>
+            <select id="modalPostStatus">
+              <option value="Draft">Draft</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Published">Published</option>
+              <option value="Postponed">Postponed</option>
+            </select>
+          </label>
+
+          <div class="field-group checkbox-field-wrap">
+            <span>Published</span>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="modalPostPublished" />
+              <span>Mark as Published</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="field-group">
+          <span>Link to Post (Optional URL)</span>
+          <div class="url-input-group">
+            <input
+              type="url"
+              id="modalPostLink"
+              placeholder="https://instagram.com/p/..."
+            />
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="icon-btn url-open-btn"
+              id="modalOpenLinkBtn"
+              aria-label="Open link in new tab"
+              hidden
+            >
+              <i data-lucide="external-link"></i>
+            </a>
+          </div>
+        </label>
+
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Task Priority</span>
+            <select id="modalPostPriority">
+              <option value="Normal">Normal</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </label>
+
+          <label class="field-group">
+            <span>Assigned To</span>
+            <input
+              type="text"
+              id="modalPostAssignee"
+              placeholder="e.g. Videographer, Designer"
+            />
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>Task Notes</span>
+          <input
+            type="text"
+            id="modalPostNotes"
+            placeholder="Brief, shoot checklist, or caption reminder..."
+          />
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="postModalCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="postModalSaveBtn">Save Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Delete / Import JSON) -->
+  <div
+    class="modal-overlay"
+    id="confirmModalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmModalTitle"
+    hidden
+  >
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle">Confirm Action</h2>
+        <button
+          type="button"
+          class="icon-btn"
+          id="confirmModalCloseBtn"
+          aria-label="Close confirmation dialog"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-message"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="confirmCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmProceedBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Monthly Preview Modal -->
+  <div
+    class="modal-overlay"
+    id="shareModalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shareModalTitle"
+    hidden
+  >
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="shareModalTitle">Share Monthly Preview</h2>
+          <p class="modal-subtitle" id="shareMonthLabel">December 2026</p>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          id="shareModalCloseBtn"
+          aria-label="Close share dialog"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-message" id="shareTaskCount">
+          Anyone with this link can view a read-only preview of this month's tasks.
+        </p>
+        <div class="field-group">
+          <span>Shareable Monthly Link</span>
+          <div class="url-input-group">
+            <input type="text" id="shareLinkInput" readonly aria-label="Shareable monthly link" />
+            <button type="button" class="btn btn-primary btn-sm" id="copyShareLinkBtn">
+              Copy
+            </button>
+          </div>
+        </div>
+        <div class="share-tip-box" id="shareTipBox">
+          <strong>Tip for sharing with colleagues:</strong>
+          <span>
+            On the same office Wi-Fi, share using your local network URL
+            (<code>http://192.168.100.92:4180/...</code>). For remote colleagues, deploy to GitHub Pages.
+          </span>
+        </div>
+        <div class="modal-footer">
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+            id="openSharePreviewLink"
+          >
+            <i data-lucide="external-link"></i>
+            <span>Open Preview Tab</span>
+          </a>
+          <button type="button" class="btn btn-primary" id="shareDoneBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Read-Only Preview Task Detail Modal -->
+  <div
+    class="modal-overlay"
+    id="previewDetailModalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="previewDetailTitle"
+    hidden
+  >
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="previewDetailTitle">Task Details</h2>
+          <p class="modal-subtitle" id="previewDetailDate"></p>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          id="previewDetailCloseBtn"
+          aria-label="Close task details"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="previewDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+</body>
 </html>
