@@ -112,278 +112,8 @@
   /* ------------------------------------------------------------------------
      Sample Data Builder (Dec 2026 + Full 2027 Schedule)
      ------------------------------------------------------------------------ */
-  function create2026DecPosts(nowIso) {
-    return [
-      {
-        id: 'sample_dec_03',
-        title: 'Ayurvedic Winter Immunity Tips',
-        publishDate: '2026-12-03',
-        channels: ['Instagram', 'Facebook'],
-        status: 'Published',
-        published: true,
-        type: 'Story',
-        link: 'https://www.instagram.com/stories/wellness-immunity',
-        priority: 'Normal',
-        assignee: 'Social Media Coordinator',
-        notes: '3-frame herbal immunity morning routine',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_2',
-        title: 'Vaidyaratnam – Traditional Ayurvedic Wellness',
-        publishDate: '2026-12-07',
-        channels: ['Facebook', 'Instagram', 'YouTube'],
-        status: 'Published',
-        published: true,
-        type: 'Video',
-        link: 'https://www.youtube.com/watch?v=traditional-wellness',
-        priority: 'High',
-        assignee: 'Videographer',
-        notes: 'Traditional formulation heritage reel',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_dec_10',
-        title: 'Winter Dosha Balance – Vata Care Guide',
-        publishDate: '2026-12-10',
-        channels: ['Instagram', 'LinkedIn'],
-        status: 'Published',
-        published: true,
-        type: 'Carousel',
-        link: 'https://www.instagram.com/p/winter-vata-care',
-        priority: 'Normal',
-        assignee: 'Graphic Designer',
-        notes: '5-slide Vata balancing checklist',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_1',
-        title: "Doctor's Talk – Benefits of Ayurvedic Lifestyle",
-        publishDate: '2026-12-14',
-        channels: ['YouTube', 'Instagram'],
-        status: 'Published',
-        published: true,
-        type: 'Video',
-        link: 'https://www.youtube.com/watch?v=doctors-talk-lifestyle',
-        priority: 'High',
-        assignee: 'Dr. Nair & Videographer',
-        notes: 'Weekly physician talk episode',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_3',
-        title: 'Customer Testimonial – Client Experience',
-        publishDate: '2026-12-15',
-        channels: ['Instagram', 'TikTok'],
-        status: 'Published',
-        published: true,
-        type: 'Video',
-        link: 'https://www.instagram.com/reel/client-testimonial',
-        priority: 'Normal',
-        assignee: 'Content Editor',
-        notes: 'Guest recovery interview',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_5',
-        title: 'Daily Ayurvedic Health Tip',
-        publishDate: '2026-12-16',
-        channels: ['Instagram', 'Facebook'],
-        status: 'Published',
-        published: true,
-        type: 'Story',
-        link: 'https://www.instagram.com/stories/daily-health-tip',
-        priority: 'Normal',
-        assignee: 'Marketing Manager',
-        notes: 'Warm water & ginger morning tip',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_4',
-        title: 'Kerala Ayurvedic Massage – Treatment Experience',
-        publishDate: '2026-12-18',
-        channels: ['Instagram', 'Facebook', 'LinkedIn'],
-        status: 'Scheduled',
-        published: false,
-        type: 'Carousel',
-        link: '',
-        priority: 'High',
-        assignee: 'Graphic Designer',
-        notes: 'Abhyanga & Shirodhara treatment highlights',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_dec_21',
-        title: 'Winter Solstice Mindfulness & Pranayama',
-        publishDate: '2026-12-21',
-        channels: ['Instagram', 'Facebook'],
-        status: 'Scheduled',
-        published: false,
-        type: 'Story',
-        link: '',
-        priority: 'Normal',
-        assignee: 'Yoga Instructor',
-        notes: 'Guided 2-minute breathing story',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_6',
-        title: 'Christmas Wellness Offer',
-        publishDate: '2026-12-23',
-        channels: ['Instagram', 'Facebook', 'X (Twitter)'],
-        status: 'Scheduled',
-        published: false,
-        type: 'Image',
-        link: '',
-        priority: 'Urgent',
-        assignee: 'Marketing Manager',
-        notes: 'Festive package banner & promo code',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_7',
-        title: 'Ayurvedic Treatment Benefits',
-        publishDate: '2026-12-26',
-        channels: ['LinkedIn', 'X (Twitter)'],
-        status: 'Postponed',
-        published: false,
-        type: 'Link Post',
-        link: '',
-        priority: 'Normal',
-        assignee: 'Copywriter',
-        notes: 'Blog article cross-post; confirm landing URL',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_dec_29',
-        title: 'Year-End Detox & Rejuvenation Prep',
-        publishDate: '2026-12-29',
-        channels: ['YouTube', 'Instagram', 'TikTok'],
-        status: 'Draft',
-        published: false,
-        type: 'Video',
-        link: '',
-        priority: 'High',
-        assignee: 'Videographer',
-        notes: 'Panchakarma New Year readiness reel',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-      {
-        id: 'sample_dec_31',
-        title: 'New Year 2027 Holistic Wellness Pledge',
-        publishDate: '2026-12-31',
-        channels: ['Instagram', 'Facebook', 'LinkedIn'],
-        status: 'Scheduled',
-        published: false,
-        type: 'Image',
-        link: '',
-        priority: 'Normal',
-        assignee: 'Graphic Designer',
-        notes: 'New Year greeting poster',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      },
-    ];
-  }
-
-  function create2027PlanPosts(nowIso) {
-    const plan = [
-      // Q1 2027
-      ['plan_2027_01_05', 'New Year Panchakarma Detox Launch', '2027-01-05', ['YouTube', 'Instagram'], 'Scheduled', 'Video', 'High', 'Videographer', 'January flagship detox campaign'],
-      ['plan_2027_01_12', "Doctor's Talk – Digestion & Agni", '2027-01-12', ['YouTube', 'Facebook'], 'Draft', 'Video', 'Normal', 'Dr. Nair', 'Gut fire & meal timing guidance'],
-      ['plan_2027_01_19', 'Abhyanga Self-Massage Routine', '2027-01-19', ['Instagram', 'LinkedIn'], 'Draft', 'Carousel', 'Normal', 'Graphic Designer', 'Step-by-step morning oil massage'],
-      ['plan_2027_01_26', 'Client Recovery Story – January', '2027-01-26', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Marketing Manager', 'Patient testimonial highlight'],
-
-      ['plan_2027_02_04', 'Heart & Stress Relief Yoga Flow', '2027-02-04', ['YouTube', 'Instagram'], 'Draft', 'Video', 'Normal', 'Yoga Instructor', 'Gentle pranayama & restorative flow'],
-      ['plan_2027_02_11', 'Herbal Immunity Tea Recipes', '2027-02-11', ['Instagram', 'Facebook'], 'Draft', 'Carousel', 'Normal', 'Graphic Designer', 'Tulsi, ginger, and turmeric infusions'],
-      ['plan_2027_02_18', 'Patient Testimonial – Joint Pain Relief', '2027-02-18', ['Instagram', 'TikTok', 'YouTube'], 'Draft', 'Video', 'High', 'Content Editor', '21-day therapy testimonial'],
-      ['plan_2027_02_25', 'Daily Pranayama Health Tip', '2027-02-25', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Social Media Coordinator', 'Nadi Shodhana quick tip'],
-
-      ['plan_2027_03_04', 'Spring Kapha Detox Guide', '2027-03-04', ['Instagram', 'LinkedIn'], 'Draft', 'Carousel', 'Normal', 'Graphic Designer', 'Seasonal transition nutrition'],
-      ['plan_2027_03_11', "Doctor's Talk – Seasonal Allergies", '2027-03-11', ['YouTube', 'Facebook'], 'Draft', 'Video', 'High', 'Dr. Nair', 'Natural Nasya & sinus care'],
-      ['plan_2027_03_18', 'Shirodhara Calm Mind Session', '2027-03-18', ['Instagram', 'TikTok'], 'Draft', 'Video', 'Normal', 'Videographer', 'Treatment room live clip'],
-      ['plan_2027_03_25', 'Spring Wellness Check-In', '2027-03-25', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Marketing Manager', 'Poll + Q&A sticker'],
-
-      // Q2 2027
-      ['plan_2027_04_07', 'World Health Day – Holistic Ayurveda', '2027-04-07', ['Instagram', 'Facebook', 'LinkedIn'], 'Scheduled', 'Image', 'High', 'Graphic Designer', 'World Health Day campaign poster'],
-      ['plan_2027_04_14', 'Vishu Wellness Greeting', '2027-04-14', ['Instagram', 'Facebook'], 'Draft', 'Image', 'Normal', 'Graphic Designer', 'Festival greeting poster'],
-      ['plan_2027_04_21', 'Vaidyaratnam Herbal Heritage', '2027-04-21', ['YouTube', 'Instagram'], 'Draft', 'Video', 'Normal', 'Videographer', 'Authentic Ayurvedic medicine prep'],
-      ['plan_2027_04_28', 'Morning Dinacharya Checklist', '2027-04-28', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Social Media Coordinator', 'Daily routine template story'],
-
-      ['plan_2027_05_06', 'Summer Pitta Cooling Diet', '2027-05-06', ['Instagram', 'Facebook'], 'Draft', 'Carousel', 'Normal', 'Graphic Designer', 'Cooling foods & hydration slides'],
-      ['plan_2027_05_13', "Doctor's Talk – Sleep & Insomnia", '2027-05-13', ['YouTube', 'Instagram'], 'Draft', 'Video', 'High', 'Dr. Nair', 'Evening herbal & yoga remedies'],
-      ['plan_2027_05_20', 'Cooling Herbal Oils Explained', '2027-05-20', ['Instagram', 'TikTok'], 'Draft', 'Video', 'Normal', 'Content Editor', 'Short-form educational reel'],
-      ['plan_2027_05_27', 'Hydration & Mindful Breathing', '2027-05-27', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Yoga Instructor', 'Afternoon cooling breath tip'],
-
-      ['plan_2027_06_08', 'Monsoon Care Prep in Ayurveda', '2027-06-08', ['LinkedIn', 'X (Twitter)', 'Facebook'], 'Draft', 'Link Post', 'Normal', 'Copywriter', 'Pre-monsoon blog guide'],
-      ['plan_2027_06_21', 'International Yoga Day Special', '2027-06-21', ['YouTube', 'Instagram', 'Facebook'], 'Scheduled', 'Video', 'Urgent', 'Yoga Instructor', 'Flagship June 21 yoga celebration video'],
-      ['plan_2027_06_24', 'Patient Testimonial – Stress Recovery', '2027-06-24', ['Instagram', 'YouTube'], 'Draft', 'Video', 'Normal', 'Videographer', 'Corporate wellness guest story'],
-      ['plan_2027_06_28', 'Yoga Asana Alignment Tip', '2027-06-28', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Yoga Instructor', 'Posture guide story'],
-
-      // Q3 2027
-      ['plan_2027_07_06', 'Karkidaka Chikitsa – Monsoon Rejuvenation', '2027-07-06', ['YouTube', 'Instagram', 'Facebook'], 'Scheduled', 'Video', 'High', 'Videographer', 'Seasonal monsoon therapy launch'],
-      ['plan_2027_07_14', "Doctor's Talk – Immunity in Monsoon", '2027-07-14', ['YouTube', 'Facebook'], 'Draft', 'Video', 'Normal', 'Dr. Nair', 'Monsoon preventive tips'],
-      ['plan_2027_07_21', 'Herbal Kashayam Benefits', '2027-07-21', ['Instagram', 'LinkedIn'], 'Draft', 'Carousel', 'Normal', 'Graphic Designer', 'Traditional decoction guide'],
-      ['plan_2027_07_28', "Monsoon Diet Do's & Don'ts", '2027-07-28', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Marketing Manager', 'Quick food guide story'],
-
-      ['plan_2027_08_15', 'Onam Wellness & Gratitude Offer', '2027-08-15', ['Instagram', 'Facebook', 'X (Twitter)'], 'Draft', 'Image', 'High', 'Graphic Designer', 'Onam special festival poster'],
-      ['plan_2027_08_20', 'Kerala Ayurvedic Massage – Deep Healing', '2027-08-20', ['YouTube', 'Instagram'], 'Draft', 'Video', 'Normal', 'Videographer', 'Pizhichil treatment showcase'],
-      ['plan_2027_08_25', 'Client Experience – 14-Day Retreat', '2027-08-25', ['Instagram', 'TikTok'], 'Draft', 'Video', 'Normal', 'Content Editor', 'Retreat testimonial reel'],
-      ['plan_2027_08_30', 'Post-Monsoon Reset Tip', '2027-08-30', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Social Media Coordinator', 'Herbal tea reminder'],
-
-      ['plan_2027_09_07', 'Post-Summer Skin & Hair Care', '2027-09-07', ['Instagram', 'Facebook'], 'Draft', 'Carousel', 'Normal', 'Graphic Designer', 'Ayurvedic beauty & oil care'],
-      ['plan_2027_09_14', "Doctor's Talk – Gut Health", '2027-09-14', ['YouTube', 'Instagram'], 'Draft', 'Video', 'High', 'Dr. Nair', 'Triphala & digestive wellness'],
-      ['plan_2027_09_21', 'Guided Meditation for Focus', '2027-09-21', ['YouTube', 'Instagram'], 'Draft', 'Video', 'Normal', 'Yoga Instructor', '5-minute evening meditation'],
-      ['plan_2027_09_28', 'Evening Wind-Down Ritual', '2027-09-28', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Social Media Coordinator', 'Sleep hygiene story'],
-
-      // Q4 2027
-      ['plan_2027_10_12', 'National Ayurveda Day Feature', '2027-10-12', ['YouTube', 'Instagram', 'Facebook', 'LinkedIn'], 'Scheduled', 'Video', 'Urgent', 'Marketing Manager', 'Ayurveda Day flagship feature'],
-      ['plan_2027_10_18', 'Navratri Mindful Fasting Guide', '2027-10-18', ['Instagram', 'Facebook'], 'Draft', 'Carousel', 'Normal', 'Graphic Designer', 'Sattvic fasting meals'],
-      ['plan_2027_10_25', 'Vaidyaratnam Authentic Formulations', '2027-10-25', ['YouTube', 'Instagram'], 'Draft', 'Video', 'Normal', 'Videographer', 'Heritage formulation story'],
-      ['plan_2027_10_29', 'Autumn Vata Balance Tip', '2027-10-29', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Social Media Coordinator', 'Warm oil & soup tip'],
-
-      ['plan_2027_11_01', 'Diwali Festival Wellness Greeting', '2027-11-01', ['Instagram', 'Facebook', 'X (Twitter)'], 'Scheduled', 'Image', 'High', 'Graphic Designer', 'Diwali festive greeting poster'],
-      ['plan_2027_11_10', "Doctor's Talk – Joint & Spine Care", '2027-11-10', ['YouTube', 'Instagram'], 'Draft', 'Video', 'Normal', 'Dr. Nair', 'Kati Basti therapy overview'],
-      ['plan_2027_11_18', 'Nasya & Sinus Relief Therapy', '2027-11-18', ['Instagram', 'TikTok'], 'Draft', 'Video', 'Normal', 'Videographer', 'Winter respiratory care reel'],
-      ['plan_2027_11_25', 'Gratitude & Breathwork Story', '2027-11-25', ['Instagram', 'Facebook'], 'Draft', 'Story', 'Normal', 'Yoga Instructor', 'Community gratitude prompt'],
-
-      ['plan_2027_12_06', 'Winter Rejuvenation & Rasayana', '2027-12-06', ['YouTube', 'Instagram'], 'Draft', 'Video', 'High', 'Videographer', 'Chyawanprash & winter vitality'],
-      ['plan_2027_12_14', 'Patient Year-End Transformation', '2027-12-14', ['Instagram', 'YouTube'], 'Draft', 'Video', 'Normal', 'Content Editor', '2027 client success highlight'],
-      ['plan_2027_12_22', 'Christmas & Holiday Wellness Gift', '2027-12-22', ['Instagram', 'Facebook', 'LinkedIn'], 'Draft', 'Image', 'High', 'Graphic Designer', 'Gift voucher promotion'],
-      ['plan_2027_12_30', '2028 Wellness Intentions', '2027-12-30', ['Instagram', 'Facebook'], 'Draft', 'Carousel', 'Normal', 'Marketing Manager', 'Holistic goals for 2028'],
-    ];
-
-    return plan.map(([id, title, publishDate, channels, status, type, priority, assignee, notes]) => ({
-      id,
-      title,
-      publishDate,
-      channels,
-      status,
-      published: status === 'Published',
-      type,
-      link: '',
-      priority,
-      assignee,
-      notes,
-      createdAt: nowIso,
-      updatedAt: nowIso,
-    }));
-  }
-
   function createSamplePosts() {
-    const nowIso = new Date().toISOString();
-    return [...create2026DecPosts(nowIso), ...create2027PlanPosts(nowIso)];
+    return [];
   }
 
   /* ------------------------------------------------------------------------
@@ -461,23 +191,7 @@
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.posts)) {
           const existingPosts = parsed.posts.map(normalizePost);
-          let upgradedPosts = existingPosts;
-          let version = Number(parsed.schemaVersion || 1);
-
-          // Non-destructive upgrade from v1 -> v2: merge missing Dec 2026 & 2027 organizer schedule
-          if (version < 2) {
-            const existingIds = new Set(existingPosts.map((p) => p.id));
-            const existingSignatures = new Set(
-              existingPosts.map((p) => `${p.title.toLowerCase()}::${p.publishDate.slice(0, 7)}`)
-            );
-            const additions = createSamplePosts().filter(
-              (item) =>
-                !existingIds.has(item.id) &&
-                !existingSignatures.has(`${item.title.toLowerCase()}::${item.publishDate.slice(0, 7)}`)
-            );
-            upgradedPosts = [...existingPosts, ...additions];
-            version = 2;
-          }
+          const version = Math.max(2, Number(parsed.schemaVersion || 2));
 
           state.db = {
             schemaVersion: version,
@@ -494,12 +208,9 @@
               },
               rowsPerPage: Number(parsed.settings?.rowsPerPage ?? 10) || 10,
             },
-            posts: upgradedPosts,
+            posts: existingPosts,
           };
           state.pagination.rowsPerPage = state.db.settings.rowsPerPage;
-          if (Number(parsed.schemaVersion || 1) < 2) {
-            saveDatabase();
-          }
           return;
         }
       }
@@ -556,36 +267,68 @@
     return response.json();
   }
 
+  function applyRemoteDatabase(remote, { preserveLocalTimestamp = false } = {}) {
+    state.db = {
+      schemaVersion: remote.schemaVersion || 2,
+      updatedAt: remote.updatedAt || new Date().toISOString(),
+      channels:
+        Array.isArray(remote.channels) && remote.channels.length > 0
+          ? remote.channels
+          : structuredClone(DEFAULT_CHANNELS),
+      settings: {
+        weeklyTargets: {
+          videos: Number(remote.settings?.weeklyTargets?.videos ?? 3),
+          posts: Number(remote.settings?.weeklyTargets?.posts ?? 2),
+          stories: Number(remote.settings?.weeklyTargets?.stories ?? 2),
+        },
+        rowsPerPage: Number(remote.settings?.rowsPerPage ?? 10) || 10,
+      },
+      posts: remote.posts.map(normalizePost),
+    };
+    state.pagination.rowsPerPage = state.db.settings.rowsPerPage;
+    if (preserveLocalTimestamp && remote.updatedAt) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.db));
+      } catch {
+        // Ignore storage write error
+      }
+      updateBackendStatusIndicator();
+    } else {
+      saveDatabase();
+    }
+    renderAll();
+  }
+
   async function syncFromBackend({ showFeedback = false } = {}) {
     try {
       const remote = await apiRequest('/api/db', { method: 'GET' });
       if (!remote || !Array.isArray(remote.posts)) return false;
 
       state.backendConnected = true;
-      state.db = {
-        schemaVersion: remote.schemaVersion || 2,
-        updatedAt: remote.updatedAt || new Date().toISOString(),
-        channels:
-          Array.isArray(remote.channels) && remote.channels.length > 0
-            ? remote.channels
-            : structuredClone(DEFAULT_CHANNELS),
-        settings: {
-          weeklyTargets: {
-            videos: Number(remote.settings?.weeklyTargets?.videos ?? 3),
-            posts: Number(remote.settings?.weeklyTargets?.posts ?? 2),
-            stories: Number(remote.settings?.weeklyTargets?.stories ?? 2),
-          },
-          rowsPerPage: Number(remote.settings?.rowsPerPage ?? 10) || 10,
-        },
-        posts: remote.posts.map(normalizePost),
-      };
-      state.pagination.rowsPerPage = state.db.settings.rowsPerPage;
-      saveDatabase();
-      renderAll();
+      applyRemoteDatabase(remote, { preserveLocalTimestamp: true });
       if (showFeedback) showToast('Synced latest updates from backend.');
       return true;
     } catch {
       state.backendConnected = false;
+      if (typeof fetch === 'function' && (!window.location || window.location.protocol !== 'file:')) {
+        try {
+          const staticRes = await fetch('./data/planner-db.json', { cache: 'no-store' });
+          if (staticRes.ok) {
+            const staticDb = await staticRes.json();
+            if (staticDb && Array.isArray(staticDb.posts)) {
+              const shouldLoadStatic =
+                state.previewMode ||
+                state.db.posts.length === 0 ||
+                (staticDb.updatedAt && staticDb.updatedAt > (state.db.updatedAt || ''));
+              if (shouldLoadStatic) {
+                applyRemoteDatabase(staticDb, { preserveLocalTimestamp: true });
+              }
+            }
+          }
+        } catch {
+          // Static JSON fallback unavailable
+        }
+      }
       updateBackendStatusIndicator();
       if (showFeedback) showToast('Backend unavailable; using local storage.', true);
       return false;
@@ -2770,6 +2513,25 @@
     });
 
     document.getElementById('exportJsonBtn').addEventListener('click', exportAllJson);
+    document.getElementById('clearAllPostsBtn').addEventListener('click', () => {
+      if (state.db.posts.length === 0) {
+        showToast('There are no posts to clear.');
+        return;
+      }
+      openConfirmModal({
+        title: 'Clear All Posts',
+        message: `Remove all ${state.db.posts.length} posts so you can start with fresh content? Your channels and settings will be preserved.`,
+        confirmLabel: 'Clear All Posts',
+        onConfirm: () => {
+          state.db.posts = [];
+          state.pagination.page = 1;
+          saveDatabase();
+          syncFullDbToBackend();
+          renderAll();
+          showToast('All posts cleared.');
+        },
+      });
+    });
     document.getElementById('importJsonInput').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       handleJsonImportFile(file);

@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-18T12:38:33.895Z",
+  "channels": [
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "color": "#C13584"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "color": "#1877F2"
+    },
+    {
+      "id": "x-twitter",
+      "name": "X (Twitter)",
+      "color": "#1F2937"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "color": "#111827"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "color": "#DC2626"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "color": "#0A66C2"
+    }
+  ],
+  "settings": {
+    "weeklyTargets": {
+      "videos": 3,
+      "posts": 2,
+      "stories": 2
+    },
+    "rowsPerPage": 10
+  },
+  "posts": [
+    {
+      "id": "post_82b53e51-6820-46f4-b38b-3fbce0da0c50",
+      "title": "Treatment video",
+      "publishDate": "2026-12-18",
+      "channels": [
+        "Instagram",
+        "Facebook",
+        "YouTube",
+        "TikTok"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Video",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T08:53:01.593Z",
+      "updatedAt": "2026-12-18T12:32:24.645Z"
+    },
+    {
+      "id": "post_c2f9fa5c-5978-478b-8e9a-8cb03666111c",
+      "title": "Vaidyaratnam/Testimonial Video Reshare",
+      "publishDate": "2026-12-19",
+      "channels": [
+        "Instagram",
+        "Facebook"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Story",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T08:53:20.548Z",
+      "updatedAt": "2026-12-18T12:32:07.291Z"
+    },
+    {
+      "id": "post_691caf36-05ed-499e-95d6-07cd20ad7f28",
+      "title": "Doctor Health Tip Reel Video",
+      "publishDate": "2026-12-21",
+      "channels": [
+        "Instagram",
+        "Facebook",
+        "YouTube",
+        "TikTok"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Video",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T08:53:56.572Z",
+      "updatedAt": "2026-12-18T12:33:19.258Z"
+    },
+    {
+      "id": "post_56645851-bbd9-493f-8c61-91ad88439892",
+      "title": "Treatment Video/Doctor Health Tip Video Reshare",
+      "publishDate": "2026-12-20",
+      "channels": [
+        "Facebook",
+        "Instagram"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Story",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T08:54:14.936Z",
+      "updatedAt": "2026-12-18T12:32:27.451Z"
+    },
+    {
+      "id": "post_5d78f8fd-ffd2-4e68-9c70-a9756c86c016",
+      "title": "Vaidyaratnam/Testimonial Video Reshare",
+      "publishDate": "2026-12-26",
+      "channels": [
+        "Instagram",
+        "Facebook"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Story",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T08:55:17.493Z",
+      "updatedAt": "2026-12-18T12:35:24.259Z"
+    },
+    {
+      "id": "post_2bcd6922-d49e-44ca-8708-a3fc800f88d5",
+      "title": "Treatment Video",
+      "publishDate": "2026-12-23",
+      "channels": [
+        "Instagram",
+        "Facebook",
+        "YouTube",
+        "TikTok"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Video",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T08:55:45.036Z",
+      "updatedAt": "2026-12-18T12:33:44.458Z"
+    },
+    {
+      "id": "post_2e1e2bf4-1ade-4736-9844-9727caeffb6b",
+      "title": "Christmas Poster",
+      "publishDate": "2026-12-25",
+      "channels": [
+        "Instagram",
+        "Facebook",
+        "X (Twitter)",
+        "TikTok",
+        "LinkedIn"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Image",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T08:56:09.583Z",
+      "updatedAt": "2026-12-18T12:35:03.340Z"
+    },
+    {
+      "id": "post_de8e3906-eae8-4f25-9742-6c3c22addec4",
+      "title": "Testimonial Poster",
+      "publishDate": "2026-12-24",
+      "channels": [
+        "Instagram",
+        "Facebook",
+        "LinkedIn",
+        "X (Twitter)",
+        "TikTok"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Story",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T08:56:26.660Z",
+      "updatedAt": "2026-12-18T12:37:12.309Z"
+    },
+    {
+      "id": "post_3f61b3e5-2189-40e4-b87c-e51dbac6c030",
+      "title": "Testimonial Story",
+      "publishDate": "2026-12-15",
+      "channels": [
+        "Instagram"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Image",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T11:39:54.753Z",
+      "updatedAt": "2026-12-18T12:30:53.845Z"
+    },
+    {
+      "id": "post_1d48f9a3-8e48-4c42-91c2-b9f6cfa8fc97",
+      "title": "Health Tip Story",
+      "publishDate": "2026-12-22",
+      "channels": [
+        "Instagram",
+        "Facebook"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Story",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T12:30:05.358Z",
+      "updatedAt": "2026-12-18T12:33:16.787Z"
+    },
+    {
+      "id": "post_1f79e16e-515b-4f11-b648-4fdd5bc1e2de",
+      "title": "Treatment Video/Doctor Health Tip Video Reshare",
+      "publishDate": "2026-12-27",
+      "channels": [
+        "Instagram",
+        "Facebook"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Story",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T12:35:37.717Z",
+      "updatedAt": "2026-12-18T12:35:37.717Z"
+    },
+    {
+      "id": "post_e5fa2257-8cd3-4be0-a2dc-7a906df671c0",
+      "title": "Vaidyaratnam Video/Testimonial",
+      "publishDate": "2026-12-28",
+      "channels": [
+        "Instagram",
+        "Facebook",
+        "TikTok",
+        "YouTube"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Video",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T12:36:05.508Z",
+      "updatedAt": "2026-12-18T12:36:05.508Z"
+    },
+    {
+      "id": "post_4d73cb50-8b62-423c-89e4-3dc63b61b09a",
+      "title": "Health Tip Story",
+      "publishDate": "2026-12-29",
+      "channels": [
+        "Instagram",
+        "Facebook"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Story",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T12:36:18.407Z",
+      "updatedAt": "2026-12-18T12:36:18.407Z"
+    },
+    {
+      "id": "post_37cec326-5694-4a88-9784-f6ef9a954630",
+      "title": "Treatment Video",
+      "publishDate": "2026-12-30",
+      "channels": [
+        "Instagram",
+        "Facebook",
+        "TikTok",
+        "YouTube"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Video",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T12:36:31.084Z",
+      "updatedAt": "2026-12-18T12:36:31.084Z"
+    },
+    {
+      "id": "post_e957c302-0c11-4875-b121-eab079c86ece",
+      "title": "Testimonial Post",
+      "publishDate": "2026-12-31",
+      "channels": [
+        "Instagram",
+        "Facebook",
+        "X (Twitter)",
+        "TikTok",
+        "LinkedIn"
+      ],
+      "status": "Scheduled",
+      "published": false,
+      "type": "Image",
+      "link": "",
+      "priority": "Normal",
+      "assignee": "",
+      "notes": "",
+      "createdAt": "2026-12-18T12:37:00.695Z",
+      "updatedAt": "2026-12-18T12:37:00.695Z"
+    }
+  ]
+}

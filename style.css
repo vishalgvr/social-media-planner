@@ -1372,12 +1372,14 @@ textarea {
 
 .calendar-weekdays {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: 100%;
   background-color: var(--color-primary);
   border-bottom: 1px solid var(--color-primary);
 }
 
 .calendar-weekdays div {
+  min-width: 0;
   padding: 11px 8px;
   text-align: center;
   font-size: 12px;
@@ -1400,10 +1402,13 @@ textarea {
 
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: 100%;
 }
 
 .calendar-cell {
+  min-width: 0;
+  overflow: hidden;
   min-height: 126px;
   border-right: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
@@ -1476,6 +1481,8 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
+  width: 100%;
 }
 
 .calendar-event-pill {
@@ -1483,6 +1490,8 @@ textarea {
   align-items: center;
   gap: 5px;
   width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: 5px 7px;
   border-radius: 7px;
   border: 1px solid var(--color-border);
@@ -1606,7 +1615,7 @@ textarea {
 .year-mini-weekdays,
 .year-mini-days {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
   text-align: center;
 }
