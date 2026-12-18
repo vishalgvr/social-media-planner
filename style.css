@@ -1900,6 +1900,17 @@ textarea {
   border-top: 1px solid #eff1ea;
 }
 
+.modal-footer-split {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-footer-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
 .field-group {
   display: flex;
   flex-direction: column;

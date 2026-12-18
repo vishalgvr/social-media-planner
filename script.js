@@ -1430,6 +1430,7 @@
     errorEl.hidden = true;
 
     document.getElementById('postModalTitle').textContent = post ? 'Edit Post' : 'Add New Post';
+    document.getElementById('postModalDeleteBtn').hidden = !post;
     document.getElementById('modalPostId').value = post ? post.id : '';
     document.getElementById('modalPostTitle').value = post ? post.title : '';
     document.getElementById('modalPublishDate').value = post
@@ -2027,6 +2028,12 @@
     // Post Modal Events
     document.getElementById('postModalCloseBtn').addEventListener('click', closePostModal);
     document.getElementById('postModalCancelBtn').addEventListener('click', closePostModal);
+    document.getElementById('postModalDeleteBtn').addEventListener('click', () => {
+      const id = document.getElementById('modalPostId').value;
+      if (!id) return;
+      closePostModal();
+      deletePost(id);
+    });
     document.getElementById('postModalOverlay').addEventListener('click', (e) => {
       if (e.target.id === 'postModalOverlay') closePostModal();
     });

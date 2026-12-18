@@ -707,9 +707,15 @@
           />
         </label>
 
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline" id="postModalCancelBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="postModalSaveBtn">Save Post</button>
+        <div class="modal-footer modal-footer-split">
+          <button type="button" class="btn btn-danger modal-delete-btn" id="postModalDeleteBtn" hidden>
+            <i data-lucide="trash-2"></i>
+            <span>Delete</span>
+          </button>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-outline" id="postModalCancelBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="postModalSaveBtn">Save Post</button>
+          </div>
         </div>
       </form>
     </div>
